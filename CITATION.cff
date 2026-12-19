@@ -1,67 +1,21 @@
-cff-version: 1.2.0
-message: "If you use DEVS in your research, please cite this software along with Seemala (2023) and, when using GFZ geomagnetic Kp data, Matzka et al. (2021)."
-title: "DEVS -- Dynamic Earth & Ionosphere Visualization System"
-type: software
-authors:
-  - family-names: "Bhetuwal"
-    given-names: "Devendra"
-    affiliation: "St. Xavier's College, Tribhuvan University, Nepal"
+﻿cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "DEVS"
 version: "2.2.1"
-date-released: "2026-12-18"
-license: "BSD-3-Clause"
+date-released: "2026-12-19"
+license: BSD-3-Clause
 repository-code: "https://github.com/devendra025bsc/DEVS"
+authors:
+  - family-names: "<Your Last Name>"
+    given-names: "<Your First Name>"
+    affiliation: "<Your Institution>"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
 keywords:
   - GNSS
   - ionosphere
-  - total electron content
   - TEC
-  - geomagnetic storm
+  - VTEC
+  - ROTI
   - space weather
   - RINEX
-references:
-  - type: book-chapter
-    authors:
-      - family-names: "Seemala"
-        given-names: "Gopi K."
-    title: "Estimation of ionospheric total electron content (TEC) from GNSS observations"
-    collection-title: "Atmospheric Remote Sensing: Principles and Applications"
-    year: 2023
-    start: 63
-    end: 84
-    publisher:
-      name: "Elsevier"
-    doi: "10.1016/B978-0-323-99262-6.00022-5"
-  - type: article
-    authors:
-      - family-names: "Matzka"
-        given-names: "J."
-      - family-names: "Stolle"
-        given-names: "C."
-      - family-names: "Yamazaki"
-        given-names: "Y."
-      - family-names: "Bronkalla"
-        given-names: "O."
-      - family-names: "Morschhauser"
-        given-names: "A."
-    title: "The geomagnetic Kp index and derived indices of geomagnetic activity"
-    journal: "Space Weather"
-    year: 2021
-    doi: "10.1029/2020SW002641"
-  - type: dataset
-    authors:
-      - family-names: "Matzka"
-        given-names: "J."
-      - family-names: "Bronkalla"
-        given-names: "O."
-      - family-names: "Tornow"
-        given-names: "K."
-      - family-names: "Elger"
-        given-names: "K."
-      - family-names: "Stolle"
-        given-names: "C."
-    title: "Geomagnetic Kp index. V. 1.0"
-    year: 2021
-    publisher:
-      name: "GFZ Data Services"
-    license: "CC-BY-4.0"
-    doi: "10.5880/Kp.0001"
+  - Streamlit
