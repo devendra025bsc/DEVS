@@ -1,0 +1,80 @@
+<<<<<<< HEAD
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+dist/
+build/
+*.spec
+*.log
+*.part
+.devse_cache/
+=======
+# Python bytecode & virtual environments
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Build artifacts & compiled installers (upload executables/zips under Releases)
+build/
+dist/
+release/
+installer/Output/
+*.exe
+*.zip
+*.log
+*.bak*
+
+# Local settings & secret files (targeted so credentials_ui.py stays tracked)
+DEVS.ini
+.env
+.netrc
+_netrc
+*.token
+*.pem
+*.key
+credentials.json
+credentials.ini
+credentials.txt
+credentials.yaml
+credentials.yml
+
+# Downloaded GNSS data & output caches
+cache/
+downloads/
+GPS_TEC_NavDCB/
+*.Z
+*.gz
+*.crx
+*.rnx
+*.o
+*.d
+*.n
+*.DCB
+*.[0-9][0-9][odnODN]
+*.[0-9][0-9][odnODN].Z
+*.[0-9][0-9][odnODN].gz
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+>>>>>>> cb5b4cb61b4733f9a59fc32b804ef8e7f8b85c8c
+
+release/
+installer/Output/
+*.exe
+*.zip
+
+release/
+installer/Output/
+*.exe
+*.zip
+.venv/
+__pycache__/
+.pytest_cache/

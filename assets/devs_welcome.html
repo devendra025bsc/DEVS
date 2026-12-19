@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devs &mdash; Welcome</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #02030a;
+    color: #eef6ff;
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #bh-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+    background: radial-gradient(circle at 50% 48%, #070d1f 0%, #02030a 58%, #000002 100%);
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.95s ease;
+  }
+  body.warping #bh-canvas {
+    transform: scale(2.85) rotate(6deg);
+    filter: brightness(1.55) contrast(1.18) saturate(1.25);
+  }
+
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 68% 62% at 50% 49%, rgba(2, 4, 12, 0.05) 38%, rgba(1, 2, 8, 0.62) 78%, rgba(0, 0, 2, 0.94) 100%),
+      linear-gradient(180deg, rgba(2, 4, 12, 0.48) 0%, rgba(2, 4, 12, 0.0) 24%, rgba(2, 4, 12, 0.0) 68%, rgba(1, 2, 8, 0.72) 100%);
+  }
+
+  .warp-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 48%, rgba(225, 246, 255, 0.96) 0%, rgba(145, 212, 255, 0.68) 28%, rgba(120, 96, 175, 0.25) 55%, rgba(2, 3, 10, 0.98) 100%);
+    transition: opacity 0.62s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  body.warping .warp-flash { opacity: 1; }
+
+  .hero {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(22px, 4.5vh, 44px) 24px clamp(26px, 5vh, 48px);
+    transition: opacity 0.48s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  body.warping .hero {
+    opacity: 0;
+    transform: scale(1.06);
+    pointer-events: none;
+  }
+
+  .top-bar { display: flex; align-items: center; gap: 10px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(214, 238, 255, 0.88);
+    background: rgba(12, 22, 46, 0.46);
+    border: 1px solid rgba(155, 215, 255, 0.28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 0 24px rgba(100, 188, 255, 0.14);
+  }
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #9ce4ff;
+    box-shadow: 0 0 10px #9ce4ff;
+    animation: pulseDot 2.4s ease-in-out infinite;
+  }
+  @keyframes pulseDot {
+    0%, 100% { opacity: 0.72; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.32); }
+  }
+
+  .center-slot {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+  }
+  .brand-title {
+    font-size: clamp(56px, 9.5vw, 108px);
+    font-weight: 300;
+    letter-spacing: 0.26em;
+    text-indent: 0.26em;
+    line-height: 1;
+    color: #f4fbff;
+    text-shadow:
+      0 0 18px rgba(168, 226, 255, 0.68),
+      0 0 54px rgba(110, 185, 255, 0.42),
+      0 8px 34px rgba(0, 0, 0, 0.85);
+    animation: fadeUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .subtitle {
+    margin-top: 14px;
+    font-size: clamp(11.5px, 1.4vw, 14px);
+    font-weight: 400;
+    letter-spacing: 0.26em;
+    text-indent: 0.26em;
+    text-transform: uppercase;
+    color: rgba(206, 228, 250, 0.76);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
+    animation: fadeUp 1.2s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    animation: fadeUp 1.25s 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .cta-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 40px;
+    border-radius: 999px;
+    border: 1px solid rgba(176, 232, 255, 0.56);
+    background: linear-gradient(135deg, rgba(116, 194, 255, 0.24) 0%, rgba(164, 142, 224, 0.18) 100%);
+    color: #f6fcff;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow:
+      0 0 28px rgba(115, 202, 255, 0.26),
+      0 12px 36px rgba(0, 0, 0, 0.58),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+  }
+  .cta-btn::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    left: -65%;
+    width: 48%;
+    height: 180%;
+    transform: rotate(24deg);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(220, 246, 255, 0.42) 50%, rgba(255, 255, 255, 0) 100%);
+    animation: sheen 4.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes sheen {
+    0%, 58% { left: -65%; }
+    100% { left: 145%; }
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px) scale(1.025);
+    border-color: rgba(220, 246, 255, 0.92);
+    background: linear-gradient(135deg, rgba(132, 208, 255, 0.36) 0%, rgba(186, 160, 242, 0.28) 100%);
+    box-shadow:
+      0 0 42px rgba(132, 212, 255, 0.52),
+      0 14px 40px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.52);
+  }
+  .cta-btn:active { transform: translateY(0) scale(0.99); }
+  .cta-btn:focus-visible { outline: 2px solid #9ce4ff; outline-offset: 4px; }
+  .cta-arrow { font-size: 16px; transition: transform 0.24s ease; }
+  .cta-btn:hover .cta-arrow { transform: translateX(4px); }
+
+  .hint {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(184, 208, 236, 0.52);
+  }
+
+  .ctrl-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 15;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(155, 215, 255, 0.26);
+    background: rgba(10, 18, 36, 0.5);
+    color: rgba(222, 240, 255, 0.85);
+    font-size: 12px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+  .ctrl-btn:hover {
+    border-color: rgba(196, 234, 255, 0.65);
+    background: rgba(28, 52, 92, 0.62);
+    transform: scale(1.06);
+  }
+
+  .preview-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(2, 4, 12, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .preview-modal.open { display: flex; }
+  .preview-card {
+    max-width: 460px;
+    width: 100%;
+    padding: 28px 30px;
+    border-radius: 18px;
+    border: 1px solid rgba(162, 218, 255, 0.26);
+    background: rgba(9, 16, 34, 0.86);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    text-align: center;
+  }
+  .preview-card h2 {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    color: #eaf6ff;
+  }
+  .preview-card p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: rgba(202, 222, 244, 0.78);
+    margin-bottom: 20px;
+  }
+  .preview-card button {
+    padding: 9px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(168, 224, 255, 0.45);
+    background: rgba(110, 185, 255, 0.18);
+    color: #f2faff;
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .preview-card button:hover { background: rgba(110, 185, 255, 0.3); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .badge-dot, .cta-btn::before, .brand-title, .subtitle, .cta-wrap { animation: none; }
+    #bh-canvas, .hero, .warp-flash { transition-duration: 0.12s; }
+  }
+</style>
+</head>
+<body>
+  <canvas id="bh-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="warp-flash" aria-hidden="true"></div>
+
+  <main class="hero" aria-label="Devs Welcome Screen">
+    <div class="top-bar">
+      <div class="badge"><span class="badge-dot"></span>v2.2.1 &middot; Bias-SINEX &amp; RINEX-2/3</div>
+    </div>
+
+    <section class="center-slot">
+      <h1 class="brand-title">Devs</h1>
+      <p class="subtitle">GNSS &amp; Ionospheric TEC Analysis Suite</p>
+    </section>
+
+    <div class="cta-wrap">
+      <button id="get-started-btn" class="cta-btn" type="button">
+        <span>Get Started</span>
+        <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+      </button>
+      <div class="hint">Press Enter or click Get Started to open the workspace</div>
+    </div>
+  </main>
+
+  <button id="toggle-anim" class="ctrl-btn" type="button" title="Pause or resume animation" aria-label="Pause animation">&#10074;&#10074;</button>
+
+  <div id="preview-modal" class="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+    <div class="preview-card">
+      <h2 id="preview-title">Ready to Wire Into Devs</h2>
+      <p>The black hole welcome animation and transition fired cleanly. Once connected to your app's home route or launcher hook, clicking <strong>Get Started</strong> opens the Devs workspace directly.</p>
+      <button id="replay-btn" type="button">Back to Welcome</button>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  var canvas = document.getElementById("bh-canvas");
+  var btn = document.getElementById("get-started-btn");
+  var toggleBtn = document.getElementById("toggle-anim");
+  var modal = document.getElementById("preview-modal");
+  var replayBtn = document.getElementById("replay-btn");
+
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var paused = !!reducedMotion;
+  var transitioning = false;
+  var simTime = 0;
+  var lastTs = 0;
+  var targetMouse = { x: 0, y: 0 };
+  var mouse = { x: 0, y: 0 };
+
+  function updateToggleUI() {
+    toggleBtn.innerHTML = paused ? "&#9654;" : "&#10074;&#10074;";
+    toggleBtn.setAttribute("aria-label", paused ? "Resume animation" : "Pause animation");
+  }
+  updateToggleUI();
+
+  window.addEventListener("pointermove", function (e) {
+    var w = window.innerWidth || 1;
+    var h = window.innerHeight || 1;
+    targetMouse.x = (e.clientX / w - 0.5) * 2.0;
+    targetMouse.y = (e.clientY / h - 0.5) * 2.0;
+  }, { passive: true });
+
+  toggleBtn.addEventListener("click", function () {
+    paused = !paused;
+    updateToggleUI();
+  });
+
+  function launchHomePage() {
+    if (transitioning) return;
+    transitioning = true;
+    document.body.classList.add("warping");
+
+    try {
+      window.dispatchEvent(new CustomEvent("devs:get-started", { detail: { version: "2.2.1" } }));
+    } catch (_) {}
+
+    setTimeout(function () {
+      var params = new URLSearchParams(window.location.search);
+      var nextUrl = window.DEVS_HOME_URL || params.get("next") || "";
+
+      if (typeof window.onDevsGetStarted === "function") {
+        window.onDevsGetStarted();
+        return;
+      }
+      if (window.pywebview && window.pywebview.api && typeof window.pywebview.api.get_started === "function") {
+        window.pywebview.api.get_started();
+        return;
+      }
+      if (window.devsBridge && typeof window.devsBridge.getStarted === "function") {
+        window.devsBridge.getStarted();
+        return;
+      }
+      if (nextUrl && /^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(nextUrl)) {
+        window.location.href = nextUrl;
+        return;
+      }
+      modal.classList.add("open");
+    }, 640);
+  }
+
+  btn.addEventListener("click", launchHomePage);
+  window.addEventListener("keydown", function (e) {
+    if (modal.classList.contains("open")) {
+      if (e.key === "Escape" || e.key === "Enter") replayBtn.click();
+      return;
+    }
+    if (e.key === "Enter" && document.activeElement !== toggleBtn) launchHomePage();
+  });
+
+  replayBtn.addEventListener("click", function () {
+    modal.classList.remove("open");
+    document.body.classList.remove("warping");
+    transitioning = false;
+  });
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.max(1, Math.floor(window.innerWidth * dpr));
+    var h = Math.max(1, Math.floor(window.innerHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  var gl = null;
+  try {
+    gl = canvas.getContext("webgl", { alpha: false, antialias: true, powerPreference: "high-performance" }) ||
+         canvas.getContext("experimental-webgl");
+  } catch (_) {
+    gl = null;
+  }
+
+  if (gl) {
+    var vsSrc = [
+      "attribute vec2 a_pos;",
+      "void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }"
+    ].join("\n");
+
+    var fsSrc = [
+      "precision highp float;",
+      "uniform vec2 u_res;",
+      "uniform float u_time;",
+      "uniform vec2 u_mouse;",
+      "float hash(vec2 p) {",
+      "  p = fract(p * vec2(123.34, 456.21));",
+      "  p += dot(p, p + 45.32);",
+      "  return fract(p.x * p.y);",
+      "}",
+      "float noise(vec2 p) {",
+      "  vec2 i = floor(p), f = fract(p);",
+      "  f = f * f * (3.0 - 2.0 * f);",
+      "  return mix(",
+      "    mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),",
+      "    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),",
+      "    f.y",
+      "  );",
+      "}",
+      "float fbm(vec2 p) {",
+      "  float v = 0.0, a = 0.5;",
+      "  mat2 m = mat2(0.80, -0.60, 0.60, 0.80);",
+      "  for (int i = 0; i < 5; i++) {",
+      "    v += a * noise(p);",
+      "    p = m * p * 2.06 + vec2(1.7, 9.2);",
+      "    a *= 0.5;",
+      "  }",
+      "  return v;",
+      "}",
+      "void main() {",
+      "  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);",
+      "  uv -= u_mouse * 0.032;",
+      "  float angTilt = -0.21;",
+      "  float ct = cos(angTilt), st = sin(angTilt);",
+      "  vec2 p = vec2(ct * uv.x - st * uv.y, st * uv.x + ct * uv.y);",
+      "  float r = length(p);",
+      "  float a = atan(p.y, p.x);",
+      "  float t = u_time;",
+      "  vec3 col = vec3(0.008, 0.012, 0.032);",
+      "  vec2 stGrid = floor((uv + vec2(t * 0.002, 0.0)) * 180.0);",
+      "  float stRnd = hash(stGrid);",
+      "  if (stRnd > 0.9945) {",
+      "    float tw = 0.55 + 0.45 * sin(t * (1.5 + stRnd * 3.0) + stRnd * 90.0);",
+      "    col += vec3(0.75, 0.86, 1.0) * tw * smoothstep(0.18, 0.62, r) * 0.85;",
+      "  }",
+      "  float rh = 0.165;",
+      "  float shadow = smoothstep(rh - 0.005, rh + 0.009, r);",
+      "  float topMask = smoothstep(-0.04, 0.16, p.y);",
+      "  float topRad = abs(r - 0.305);",
+      "  float topEnv = exp(-topRad * topRad * 46.0) * topMask;",
+      "  float streakTop = fbm(vec2(a * 4.5 + t * 0.28, r * 26.0 - t * 0.14));",
+      "  float fineTop = fbm(vec2(a * 11.0 + t * 0.46, r * 52.0));",
+      "  vec3 cIce = vec3(0.74, 0.92, 1.00);",
+      "  vec3 cSteel = vec3(0.28, 0.46, 0.74);",
+      "  vec3 topCol = mix(cSteel, cIce, smoothstep(0.28, 0.86, streakTop * 0.7 + fineTop * 0.45));",
+      "  col += topCol * topEnv * (0.75 + 0.95 * streakTop);",
+      "  vec2 wp = vec2(p.x * 0.78, p.y - 0.03);",
+      "  float wr = length(wp);",
+      "  float wdr = wr - 0.36;",
+      "  float wingEnv = exp(-wdr * wdr * 18.0) * smoothstep(-0.02, 0.28, wp.y);",
+      "  float wingN = fbm(vec2(atan(wp.y, wp.x) * 3.8 + t * 0.16, wr * 16.0));",
+      "  col += mix(vec3(0.14, 0.24, 0.44), vec3(0.56, 0.76, 0.96), wingN) * wingEnv * wingN * 0.72;",
+      "  float botMask = smoothstep(0.05, -0.14, p.y);",
+      "  float botRad = abs(r - 0.295);",
+      "  float botEnv = exp(-botRad * botRad * 54.0) * botMask;",
+      "  float streakBot = fbm(vec2(a * 5.2 - t * 0.24, r * 28.0 + t * 0.10));",
+      "  vec3 cLilac = vec3(0.76, 0.56, 0.78);",
+      "  vec3 cRose = vec3(0.68, 0.38, 0.44);",
+      "  vec3 cBotBlue = vec3(0.32, 0.44, 0.70);",
+      "  vec3 botCol = mix(cBotBlue, cLilac, smoothstep(0.25, 0.78, streakBot));",
+      "  botCol = mix(botCol, cRose, smoothstep(0.55, 0.95, fbm(vec2(a * 4.0 + 1.2, r * 20.0))) * 0.55);",
+      "  col += botCol * botEnv * (0.65 + 0.85 * streakBot);",
+      "  float ringD = abs(r - (rh + 0.012));",
+      "  float photonRing = exp(-ringD * ringD * 9500.0) * 1.45 + exp(-ringD * ringD * 520.0) * 0.62;",
+      "  float fa = max(0.0, cos(a + 2.35));",
+      "  float fa2 = fa * fa;",
+      "  float innerFlare = fa2 * fa2 * fa2 * exp(-ringD * ringD * 320.0) * 1.35;",
+      "  col += vec3(0.84, 0.96, 1.00) * photonRing;",
+      "  col += vec3(0.95, 0.99, 1.00) * innerFlare;",
+      "  float idr = r - 0.205;",
+      "  float innerGlow = exp(-idr * idr * 190.0);",
+      "  col += vec3(0.52, 0.82, 1.00) * innerGlow * (0.45 + 0.55 * smoothstep(-0.18, 0.12, p.y));",
+      "  col *= shadow;",
+      "  float dy = p.y + 0.018 + 0.022 * sin(p.x * 2.1);",
+      "  float bandThick = 0.056 + 0.048 * smoothstep(0.05, 0.78, abs(p.x));",
+      "  float bandMask = exp(-(dy * dy) / (bandThick * bandThick));",
+      "  float horizEnv = exp(-p.x * p.x * 1.25);",
+      "  float diskN = fbm(vec2(p.x * 4.2 + t * 0.34, dy * 28.0));",
+      "  float diskFine = fbm(vec2(p.x * 10.5 + t * 0.55, dy * 55.0));",
+      "  float doppler = 0.58 + 0.42 * smoothstep(0.45, -0.55, p.x);",
+      "  vec3 diskLit = mix(vec3(0.18, 0.28, 0.44), vec3(0.82, 0.94, 1.00), smoothstep(0.32, 0.86, diskN * 0.7 + diskFine * 0.35)) * doppler;",
+      "  float dustOcc = smoothstep(0.28, 0.72, diskN) * bandMask * horizEnv;",
+      "  float ed = dy - bandThick * 0.56;",
+      "  float edgeGlow = exp(-ed * ed * 1400.0) * horizEnv * (0.65 + 0.55 * doppler);",
+      "  col = mix(col, vec3(0.025, 0.032, 0.068) + diskLit * 0.28, clamp(dustOcc * 0.92, 0.0, 0.94));",
+      "  col += vec3(0.68, 0.88, 1.00) * edgeGlow * 0.85;",
+      "  col += diskLit * bandMask * horizEnv * 0.26 * (1.0 - dustOcc * 0.5);",
+      "  col = col / (1.0 + col * 0.58);",
+      "  col = pow(max(col, vec3(0.0001)), vec3(0.92));",
+      "  gl_FragColor = vec4(col, 1.0);",
+      "}"
+    ].join("\n");
+
+    function compile(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        throw new Error(gl.getShaderInfoLog(s) || "Shader compile error");
+      }
+      return s;
+    }
+
+    var glOk = false;
+    try {
+      var prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        throw new Error(gl.getProgramInfoLog(prog) || "Program link error");
+      }
+      gl.useProgram(prog);
+
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+      var locPos = gl.getAttribLocation(prog, "a_pos");
+      gl.enableVertexAttribArray(locPos);
+      gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+
+      var uRes = gl.getUniformLocation(prog, "u_res");
+      var uTime = gl.getUniformLocation(prog, "u_time");
+      var uMouse = gl.getUniformLocation(prog, "u_mouse");
+      glOk = true;
+
+      function frameGL(ts) {
+        if (!lastTs) lastTs = ts;
+        var dt = Math.min((ts - lastTs) / 1000, 0.05);
+        lastTs = ts;
+        if (!paused) simTime += dt;
+        mouse.x += (targetMouse.x - mouse.x) * 0.06;
+        mouse.y += (targetMouse.y - mouse.y) * 0.06;
+
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, simTime);
+        gl.uniform2f(uMouse, mouse.x, mouse.y);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        requestAnimationFrame(frameGL);
+      }
+      requestAnimationFrame(frameGL);
+    } catch (_) {
+      gl = null;
+    }
+    if (glOk) return;
+  }
+
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  var stars = [];
+  for (var i = 0; i < 140; i++) {
+    stars.push({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.6 + Math.random() * 1.4,
+      p: Math.random() * Math.PI * 2,
+      s: 0.8 + Math.random() * 1.6
+    });
+  }
+
+  function frame2D(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+    if (!paused) simTime += dt;
+    mouse.x += (targetMouse.x - mouse.x) * 0.06;
+    mouse.y += (targetMouse.y - mouse.y) * 0.06;
+
+    var w = canvas.width, h = canvas.height;
+    var minD = Math.min(w, h);
+    var cx = w * 0.5 - mouse.x * minD * 0.025;
+    var cy = h * 0.49 - mouse.y * minD * 0.025;
+
+    ctx.fillStyle = "#02030a";
+    ctx.fillRect(0, 0, w, h);
+
+    for (var i = 0; i < stars.length; i++) {
+      var st = stars[i];
+      var tw = 0.4 + 0.6 * Math.sin(simTime * st.s + st.p);
+      ctx.fillStyle = "rgba(198,224,255," + (tw * 0.72).toFixed(3) + ")";
+      ctx.beginPath();
+      ctx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.21);
+
+    var gTop = ctx.createRadialGradient(0, -minD * 0.04, minD * 0.14, 0, -minD * 0.04, minD * 0.44);
+    gTop.addColorStop(0.0, "rgba(180,234,255,0.82)");
+    gTop.addColorStop(0.32, "rgba(86,142,214,0.44)");
+    gTop.addColorStop(0.72, "rgba(28,48,96,0.16)");
+    gTop.addColorStop(1.0, "rgba(2,3,10,0)");
+    ctx.fillStyle = gTop;
+    ctx.beginPath();
+    ctx.arc(0, -minD * 0.02, minD * 0.44, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    var gBot = ctx.createRadialGradient(0, minD * 0.04, minD * 0.14, 0, minD * 0.04, minD * 0.36);
+    gBot.addColorStop(0.0, "rgba(202,164,218,0.62)");
+    gBot.addColorStop(0.45, "rgba(156,98,136,0.32)");
+    gBot.addColorStop(1.0, "rgba(2,3,10,0)");
+    ctx.fillStyle = gBot;
+    ctx.beginPath();
+    ctx.arc(0, minD * 0.02, minD * 0.36, 0, Math.PI);
+    ctx.fill();
+
+    ctx.strokeStyle = "rgba(186,232,255,0.22)";
+    for (var j = 0; j < 7; j++) {
+      var rad = minD * (0.20 + j * 0.026);
+      var off = simTime * (0.28 + j * 0.04) * (j % 2 === 0 ? 1 : -1);
+      ctx.lineWidth = Math.max(1.2, minD * 0.004);
+      ctx.beginPath();
+      ctx.arc(0, 0, rad, off, off + Math.PI * 0.55);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = "#010207";
+    ctx.beginPath();
+    ctx.arc(0, 0, minD * 0.165, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "rgba(218,246,255,0.92)";
+    ctx.lineWidth = Math.max(1.8, minD * 0.0045);
+    ctx.beginPath();
+    ctx.arc(0, 0, minD * 0.172, 0, Math.PI * 2);
+    ctx.stroke();
+
+    var gDisk = ctx.createLinearGradient(-minD * 0.55, 0, minD * 0.55, 0);
+    gDisk.addColorStop(0.0, "rgba(8,14,28,0)");
+    gDisk.addColorStop(0.28, "rgba(162,216,255,0.52)");
+    gDisk.addColorStop(0.5, "rgba(14,22,44,0.92)");
+    gDisk.addColorStop(0.75, "rgba(86,120,170,0.42)");
+    gDisk.addColorStop(1.0, "rgba(8,14,28,0)");
+    ctx.fillStyle = gDisk;
+    ctx.beginPath();
+    ctx.ellipse(0, minD * 0.022, minD * 0.56, minD * 0.055, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+    requestAnimationFrame(frame2D);
+  }
+  requestAnimationFrame(frame2D);
+})();
+</script>
+</body>
+</html>

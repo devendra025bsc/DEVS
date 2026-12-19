@@ -1,0 +1,12 @@
+OPTIONAL LEGACY TOOL SLOT
+
+If you already have a licensed/trusted GPS_TEC.exe distribution, keep its
+original companion files together (for example mfc100.dll, msvcp100.dll and
+msvcr100.dll when required by that executable). Configure the full path to the
+GPS_TEC.exe in DEVS.ini or the app panel. These external binaries are not part
+of this DEVS distribution. DEVS reads .CMN and .STD outputs natively and does
+not need the legacy executable to process them.
+
+WinSCP.exe / WinSCP.com / WinSCP.ini are not required by the current DEVS
+network downloader, which uses Python HTTPS requests. No blank or fake binary
+placeholders are included in this ZIP.

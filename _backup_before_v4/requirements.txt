@@ -1,0 +1,17 @@
+# DEVS - Dynamic Earth & Ionosphere Visualization System
+streamlit>=1.50
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+matplotlib>=3.8
+plotly>=5.20
+requests>=2.31
+xarray>=2024.1
+netCDF4>=1.6          # required by georinex
+georinex>=1.16        # RINEX 3 observation / navigation reader
+hatanaka>=2.8         # Hatanaka (.crx) decompression
+ppigrf>=2.0           # IGRF: dip equator, EIA-crest lines, dip latitude
+cartopy>=0.22         # publication maps (optional: app falls back gracefully)
+unlzw3>=0.2.2          # Unix .Z/LZW decompression for CODE monthly DCB products
+filelock>=3.13
+Pillow>=10.0
