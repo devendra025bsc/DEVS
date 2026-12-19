@@ -164,7 +164,7 @@ def dipole_mlat_mlt(lat, lon, time):
     r = _vec(np.asarray(lat, float), np.asarray(lon, float))
     mlat = np.degrees(np.arcsin(np.clip(r @ p, -1, 1)))
     t = pd.to_datetime(pd.Series(time)).reset_index(drop=True)
-    doy = t.dt.dayofyear.values; ut = (t.dt.hour + t.dt.minute / 60 + t.dt.second / 3600).values
+    doy = t.dt.day_of_year.values; ut = (t.dt.hour + t.dt.minute / 60 + t.dt.second / 3600).values
     decl = 23.44 * np.sin(2 * np.pi * (doy - 81) / 365.0)                          # approx solar declination (deg)
     sun = _vec(decl, -15.0 * (ut - 12.0))                                          # subsolar point (equation of time ignored)
     mlon = np.degrees(np.arctan2(r @ yp, r @ xp)); mlon_s = np.degrees(np.arctan2(sun @ yp, sun @ xp))

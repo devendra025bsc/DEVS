@@ -1,10 +1,14 @@
 """Large-dataset check: many stations x many days. Prints wall time and peak RSS per stage.  python tests/test_plotting_scale.py"""
-import sys, pathlib, tempfile, time, resource
+import sys, pathlib, tempfile, time
+try:
+    import resource
+except ImportError:
+    resource = None
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1])); sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import pandas as pd, synth
 from plotting import plotting_manager as pm
 
-rss = lambda: resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+rss = lambda: (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss if resource else 0) / 1024
 STN = [(f"ST{i:02d}", la, lo) for i, (la, lo) in enumerate([(14, 121), (13, 77), (3, 101), (-6, 106), (27, 81), (45, 10)])]
 DAYS = [str(d.date()) for d in pd.date_range("2025-11-09", periods=8)]
 t = time.time(); obs_by, q, meta, dcb = synth.stations_dataset(STN, DAYS, ["2025-11-02", "2025-11-03"])

@@ -132,7 +132,7 @@ def plot_roti_lt_doy(obs_by, meta, *, window="5min", el_min=30.0, threshold=0.5,
         if o.empty:
             continue
         t = pd.to_datetime(o.time)
-        o["doy"] = t.dt.dayofyear + 1000 * t.dt.year          # unique across years
+        o["doy"] = t.dt.day_of_year + 1000 * t.dt.year          # unique across years
         o["lt"] = local_time_hours(o.time, o.lon_ipp)
         if o.doy.nunique() < min_days:
             continue

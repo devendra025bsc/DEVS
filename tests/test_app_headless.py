@@ -7,7 +7,7 @@ from streamlit.testing.v1 import AppTest
 
 obs0 = pd.read_pickle("/tmp/synthetic_obs.pkl")
 LAT = {"ACRG": 5.6, "ADIS": 9.0, "BRUX": 50.8, "KIRU": 67.9}
-def fake_list(start, end, source="BKG", progress=None):
+def fake_list(start, end, source="BKG", progress=None, **kwargs):
     days = len(dfx.daterange(start, end))
     return pd.DataFrame([dict(code=c, name=c.title(), country="XXX", lat=la, lon=10.0, height=0, n_days=days, days_total=days, network="IGS") for c, la in LAT.items()])
 dfx.list_stations = fake_list
@@ -31,7 +31,7 @@ at.button[0].click().run(); assert not at.exception, at.exception
 print("stations table rows:", len(at.dataframe[0].value))
 at.multiselect[0].select("ACRG").select("ADIS").select("BRUX").run(); assert not at.exception, at.exception
 print("selected:", at.multiselect[0].value)
-btn = [b for b in at.button if "Download RINEX" in b.label][0]; btn.click().run()
+btn = [b for b in at.button if "Download data and generate main figure" in b.label][0]; btn.click().run()
 assert not at.exception, at.exception
 print("errors:", [e.value for e in at.error], "| warnings:", [w.value[:80] for w in at.warning])
 print("tabs:", len(at.tabs), "| pyplot elements ok")
