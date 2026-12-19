@@ -1,4 +1,4 @@
-﻿cff-version: 1.2.0
+cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 title: "DEVS"
 version: "2.2.1"
@@ -6,10 +6,10 @@ date-released: "2026-12-19"
 license: BSD-3-Clause
 repository-code: "https://github.com/devendra025bsc/DEVS"
 authors:
-  - family-names: "<Your Last Name>"
-    given-names: "<Your First Name>"
-    affiliation: "<Your Institution>"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: "Bhetuwal"
+    given-names: "Devendra"
+    affiliation: "St. Xavier's College, Tribhuvan University"
+    orcid: "https://orcid.org/0009-0000-1347-9127"
 keywords:
   - GNSS
   - ionosphere
