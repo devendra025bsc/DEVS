@@ -1,80 +1,66 @@
-<<<<<<< HEAD
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.cache/
-dist/
-build/
-*.spec
-*.log
-*.part
-.devse_cache/
-=======
-# Python bytecode & virtual environments
-__pycache__/
-.pytest_cache/
-*.py[cod]
+﻿# Python & environments
 .venv/
 venv/
-env/
-
-# Build artifacts & compiled installers (upload executables/zips under Releases)
-build/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
 dist/
+build/
+
+# Large binaries, releases & installers
 release/
 installer/Output/
 *.exe
 *.zip
-*.log
-*.bak*
-
-# Local settings & secret files (targeted so credentials_ui.py stays tracked)
-DEVS.ini
-.env
-.netrc
-_netrc
-*.token
-*.pem
-*.key
-credentials.json
-credentials.ini
-credentials.txt
-credentials.yaml
-credentials.yml
-
-# Downloaded GNSS data & output caches
-cache/
-downloads/
-GPS_TEC_NavDCB/
-*.Z
+*.tar.gz
 *.gz
+
+# Backup folders & one-time patch/upgrade scripts
+_backup_before_compat/
+_backup_before_rinex2/
+_backup_before_rinex2_full/
+_backup_before_v4/
+apply_dcb_compat.py
+apply_v4_patch.py
+upgrade_dcb_osb.py
+upgrade_rinex2_full.py
+upgrade_rinex2_pairs.py
+
+# Internal audit reports, logs & duplicate root text files
+DEVS_v1.3_AUDIT_REPORT.md
+DEVS_v1.4_SPEED_AUDIT.md
+DEVS_v1.5_PUBLICATION_PLOT_AUDIT.md
+DEVS_v2.0_STAGE_REPORT.md
+DEVS_v2.1_STAGE_REPORT.md
+DEVS_v2.2_STAGE_REPORT.md
+docs/reports/
+build_log.txt
+legacy_tools_GPS_TEC_OPTIONAL.txt
+LICENSE.txt
+GPS_TEC_Readme.txt
+
+# Windows installer/exe build scripts (comment out if you want them on GitHub)
+build_protected_exe.bat
+build_public_release_zip.bat
+build_single_exe.bat
+build_windows_exe.bat
+installer/
+
+# Local docs/manuscripts & data caches
+*.docx
+~$*
+cache/
+data_cache/
+downloads/
 *.crx
 *.rnx
-*.o
-*.d
-*.n
-*.DCB
-*.[0-9][0-9][odnODN]
-*.[0-9][0-9][odnODN].Z
-*.[0-9][0-9][odnODN].gz
+*.sp3
+*.ionex
 
-# OS / editor clutter
-.DS_Store
-Thumbs.db
+# IDE & OS
 .vscode/
 .idea/
->>>>>>> cb5b4cb61b4733f9a59fc32b804ef8e7f8b85c8c
-
-release/
-installer/Output/
-*.exe
-*.zip
-
-release/
-installer/Output/
-*.exe
-*.zip
-.venv/
-__pycache__/
-.pytest_cache/
+Thumbs.db
+.DS_Store
