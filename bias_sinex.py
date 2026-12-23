@@ -44,12 +44,7 @@ def parse_bias_sinex_text(
     source_name: str = "",
     fingerprint: str = "",
 ) -> dict:
-    """Parse satellite-only code OSB and DSB entries (in ns) from Bias-SINEX 1.00 text.
-
-    Supports both 2-digit and 4-digit year epoch formats and ignores station-specific rows
-    and carrier-phase biases. When overlapping records cover target_dt, the shortest
-    validity window (e.g., daily over weekly/monthly) wins.
-    """
+    
     osb: dict[str, dict[str, float]] = {}
     dsb: dict[str, dict[tuple[str, str], float]] = {}
     osb_span: dict[tuple[str, str], float] = {}
